@@ -49,3 +49,11 @@ climathor/
 ├── index.html              # Interfaz de usuario
 ├── styles.css              # Hoja de estilos
 └── requi.txt               # Dependencias de Python
+
+## Ejecución Local e Instalación
+
+Para ejecutar **CLIMATHOR** de manera local en otra computadora, primero se debe clonar el repositorio y abrir una terminal en la carpeta raíz del proyecto. Se recomienda crear y activar un entorno virtual de Python (`python -m venv venv` y luego `.\venv\Scripts\activate` en Windows) para aislar las librerías del sistema; cabe aclarar que la carpeta `venv/` se encuentra excluida del repositorio mediante `.gitignore` debido a su peso, por lo que cada usuario debe generar su propio entorno limpio al descargar el proyecto.
+
+Una vez activado el entorno virtual, se instalan todas las dependencias necesarias ejecutando `pip install -r requi.txt` (si se utiliza Python 3.15 en Windows, puede agregarse el parámetro `--no-compile` para agilizar la instalación). Con los paquetes listos, se inicia el servidor local de la API mediante el comando `uvicorn api:app --reload`, lo que habilitará el servicio en `http://127.0.0.1:8000`.
+
+Finalmente, con el servidor en ejecución, basta con abrir el archivo `index.html` directamente en cualquier navegador web para comenzar a realizar consultas meteorológicas en tiempo real. Si en algún momento se desea reentrenar los modelos predictivos desde cero con nuevos datos históricos, se deben ejecutar en orden los scripts `python ingesta.py` y `python entrenamiento.py` antes de volver a levantar el servidor.
